@@ -32,6 +32,7 @@ class BasePlotBrain(pydantic.BaseModel):
     model_config = pydantic.ConfigDict(extra="forbid")
 
     VIEW_DICT: tp.ClassVar[dict] = {}
+    _neuro_subplot_kw: tp.ClassVar[dict] = {}
 
     def model_post_init(self, __context: tp.Any) -> None:
         self._mesh = self.get_mesh()
@@ -300,11 +301,18 @@ class BasePlotBrain(pydantic.BaseModel):
             mosaic = stimuli_mosaic + mosaic
             height_ratios = stimuli_height_ratios + height_ratios
 
+        neuro_labels = [f"{k}_{i}" for k in neuro for i in range(n_timesteps)]
+        per_subplot_kw = (
+            {label: self._neuro_subplot_kw for label in neuro_labels}
+            if self._neuro_subplot_kw
+            else {}
+        )
         fig, axes = plt.subplot_mosaic(
             mosaic,
             height_ratios=height_ratios,
             figsize=(2.5 * n_timesteps, 2 * sum(height_ratios)),
             gridspec_kw={"wspace": 0.0, "hspace": 0},
+            per_subplot_kw=per_subplot_kw,
         )
         for k, ax in axes.items():
             if (

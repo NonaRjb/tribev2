@@ -38,6 +38,7 @@ VIEW_DICT = {
 class PlotBrainNilearn(BasePlotBrain):
 
     VIEW_DICT: tp.ClassVar[dict] = VIEW_DICT
+    _neuro_subplot_kw: tp.ClassVar[dict] = {"projection": "3d"}
 
     def get_fig_axes(self, views):
         if isinstance(views, str):

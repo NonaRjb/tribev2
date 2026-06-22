@@ -30,7 +30,10 @@ dependencies = [
   "pip",
   "Levenshtein",
   "julius",
-  "transformers"
+  "transformers",
+  "ipykernel>=7.1.0",
+	"ipython>=9.7.0",
+	"ipywidgets>=8.1.8",
 ]
 
 [project.urls]
